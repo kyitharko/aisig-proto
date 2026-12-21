@@ -1,4 +1,4 @@
-# v0.1.0-research — draft GitHub pre-release notes
+# v0.1.0-research — published research pre-release notes
 
 This is an **AI-assisted, synthetic research prototype** of provider-side
 authorization for AI-agent tool proposals. It is not independently audited or
@@ -54,5 +54,7 @@ Read the [threat model](https://github.com/kyitharko/aisig-proto/blob/v0.1.0-res
 [security policy](https://github.com/kyitharko/aisig-proto/blob/v0.1.0-research/SECURITY.md)
 before adapting any component.
 
-The version label and these notes are a **draft**. Create the tag and GitHub
-pre-release only after the exact public branch tip and these claims are checked.
+The [v0.1.0-research pre-release](https://github.com/kyitharko/aisig-proto/releases/tag/v0.1.0-research)
+was published on 2026-10-26. These notes describe that tagged research
+snapshot. Later documentation on `main` may evolve; no production guarantee
+follows from publication.

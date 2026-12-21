@@ -20,6 +20,8 @@ The demo does not call a real tool or contact a target.
 | Understand the research questions | [RQ1–RQ8 map](docs/) and [specification](docs/spec.md) |
 | Assess the security claims | [Threat model](docs/threat-model.md) and [limitations](docs/limitations.md) |
 | Check the evidence | [Results index](results/README.md), [prototype report](docs/report.md), and [manual-02 discussion](results/model_demo/manual_replication_20261022/README.md) |
+| Review one attack and its controls | [Agent-security case study](docs/agent-security-case-study.md) and [manual-02 observations](results/model_demo/manual_replication_20261022/visual_report.html) |
+| Examine the proposed next milestone | [Single-organization roadmap](docs/single-organization-roadmap.md) and [draft gateway threat model](docs/single-organization-threat-model.md) |
 | Run the demonstration | [Automated local setup](docs/automated-experiments.md), [manual procedure](docs/manual-experiments.md), and [experiment workbook](docs/experiment-workbook.md) |
 | Inspect the public release | [Release notes](docs/release-notes-v0.1.0-research.md) and [repository](https://github.com/kyitharko/aisig-proto) |
 
