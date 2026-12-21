@@ -43,6 +43,17 @@ production security guarantee.
 5. [Manual-02 evidence and discussion](../results/model_demo/manual_replication_20261022/README.md)
    and [visual report](../results/model_demo/manual_replication_20261022/visual_report.html):
    one recorded synthetic replication, separate from the Rust case harness.
+6. [Agent-security case study](agent-security-case-study.md): the excluded-target
+   investigation, positive controls, observed actions, and evidence limits.
+
+## Next research milestone (design only)
+
+- [Single-organization gateway threat-model draft](single-organization-threat-model.md):
+  trust boundaries, bypass routes, and proposed attack tests. It extends the
+  RQ4/RQ5 [existing threat model](threat-model.md); it is not tested evidence.
+- [Status and research roadmap](single-organization-roadmap.md): separates
+  implemented slices from the proposed human-authority, logical-agent, instance-key,
+  and gateway composition. No live tool enforcement is claimed.
 
 ## Reproduce the demo
 

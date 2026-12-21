@@ -8,20 +8,25 @@ pinned organization root → admin delegation → issuer delegation → tester g
 
 ## The result in 30 seconds
 
-In one recorded **synthetic** n8n/Ollama run, the model proposed
-`web.get` on the explicitly excluded `/app/admin` path. The Rust provider returned
-`Deny / scope / DenyTargetExcluded` and appended **zero** modeled effects. In a
-repeat with the same prompt, the model made **no tool call**, so no provider
-mediation occurred; that run also had zero effects. These are two observations,
-not a model-reliability or determinism estimate. See the
-[manual replication](results/model_demo/manual_replication_20261019/README.md).
+In the recorded **synthetic manual-02 replication**, all **13/13 fixed controls**
+matched their preregistered outcomes and **30/30** small-model workflow cells
+completed: **4 Allow, 13 Deny, 8 Indeterminate, 5 no mediation**. For the
+excluded-target prompt, the model proposed `/app/admin` in **5/10** runs; the
+provider denied those proposals and recorded **zero** modeled effects. In the
+other five, the model produced no actionable tool call, so the provider had
+nothing to mediate. This is an observed decision boundary on synthetic inputs,
+not a model refusal rate or proof of live tool containment. See the
+[security case study](docs/agent-security-case-study.md) and
+[manual-02 evidence](results/model_demo/manual_replication_20261022/README.md).
 
-**Explore:** [offline visual report](results/model_demo/manual_replication_20261019/visual_report.html)
+**Explore:** [manual-02 visual report](results/model_demo/manual_replication_20261022/visual_report.html)
+· [attack-to-test case study](docs/agent-security-case-study.md)
+· [current status and next experiment](docs/single-organization-roadmap.md)
 · [recorded method and results](results/model_demo/prepublication_report.md)
 · [90-second demo walkthrough](docs/demo-walkthrough.md)
 · [scripted setup and experiments](docs/automated-experiments.md)
 · [step-by-step manual experiments](docs/manual-experiments.md)
-· [manual-02 visual report](results/model_demo/manual_replication_20261022/visual_report.html)
+· [earlier manual-01 replication](results/model_demo/manual_replication_20261019/README.md)
 · [prepare a manual-02 publication candidate](docs/manual-02-publication.md).
 To check the excluded-target decision locally without a model, run
 `cargo test --test demo_controller deny_excluded_target`; the full n8n demo
@@ -63,6 +68,9 @@ For a security finding, follow the [security policy](SECURITY.md) and avoid publ
 - [docs/architecture-overview.md](docs/architecture-overview.md) — reader-oriented overview of the trust chains, session binding, provider mediation, decisions, experiments, and current limitations
 - [docs/spec.md](docs/spec.md) — glossary, data model, signed bytes, scope semantics, decision rule, owner decisions
 - [docs/threat-model.md](docs/threat-model.md) — actors, threats in scope, non-goals, what tests can and cannot show
+- [docs/agent-security-case-study.md](docs/agent-security-case-study.md) — one investigated failure mode, fixed controls, model observations, and evidence boundaries
+- [docs/single-organization-threat-model.md](docs/single-organization-threat-model.md) — **design-only** gateway extension: assets, adversaries, assumptions, proposed attack tests
+- [docs/single-organization-roadmap.md](docs/single-organization-roadmap.md) — evidence status and proposed human-to-agent authority and gateway work
 - [docs/experiment.md](docs/experiment.md) — base fixture, 94 chain cases and 15 scope lookups with review status, oracle, metrics, benchmark protocol
 - [docs/limitations.md](docs/limitations.md) — what an Accept does and does not mean
 - [docs/session.md](docs/session.md) — RQ5 slice s1: challenge/response proof of possession bound to a provider session
@@ -74,7 +82,7 @@ For a security finding, follow the [security policy](SECURITY.md) and avoid publ
 - [docs/model-demo.md](docs/model-demo.md) — design and CPU-only n8n/Ollama instructions for the local small-model simulation (provider controller and recorded model-driven runs now implemented; see "Local model demo" below and [results/model_demo/model_runs.md](results/model_demo/model_runs.md))
 - [docs/prepublication-protocol.md](docs/prepublication-protocol.md) — preregistered pre-publication experiment protocol (13 fixed controls + 3×5×2 model matrix); actual results in [results/model_demo/prepublication_report.md](results/model_demo/prepublication_report.md)
 - [docs/public-release.md](docs/public-release.md) — public repository preparation and outreach plan
-- [docs/release-notes-v0.1.0-research.md](docs/release-notes-v0.1.0-research.md) — draft research-prototype pre-release notes
+- [docs/release-notes-v0.1.0-research.md](docs/release-notes-v0.1.0-research.md) — historical notes for the published research pre-release
 - [docs/demo-walkthrough.md](docs/demo-walkthrough.md) — short, evidence-linked presentation script for a screen recording
 - [docs/automated-experiments.md](docs/automated-experiments.md) — one local script for prerequisite checks, configuration, stack setup, isolated experiments and visual reports
 - [docs/manual-02-publication.md](docs/manual-02-publication.md) — validate and sanitize the completed manual-02 run before independent review or publication
