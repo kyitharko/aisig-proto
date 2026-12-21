@@ -30,8 +30,8 @@ independent validation of the design's full security properties.
 | 4. Mandatory gateway | Can every proposed action be authenticated, verified against current effective rights and status, and dispatched only through a controlled adapter? | An authorized action and excluded, forged, stale, revoked and timeout cases against the **same** adapter. Fault-injection and isolation tests must cover agent-host bypass, response loss, retry and signed response semantics. |
 
 Stages 1–4 describe a **proposed integrated experiment**, not four
-features already present in the Rust repo. The [gateway threat-model
-draft](single-organization-threat-model.md) records assumptions,
+features already present in the Rust repo. The
+[gateway threat model](single-organization-threat-model.md) records assumptions,
 attacker paths and candidate test cases. A design review must settle
 wire format, token/session binding, signed response states and
 status/clock policy before claiming their implementation.

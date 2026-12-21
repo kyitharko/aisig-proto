@@ -47,9 +47,9 @@ happens to propose.
 
 The recorded run imported and executed **3 prompt variants × 5 scenarios ×
 2 repeats = 30** n8n workflows using `qwen3:1.7b`. The model action was
-observed, not assigned an expected result. The [raw-message and parsed
-observations](../results/model_demo/manual_replication_20261022/model_matrix.json)
-are retained separately from the provider decision.
+observed, not assigned an expected result. The
+[model matrix](../results/model_demo/manual_replication_20261022/model_matrix.json)
+records the raw message and parsed proposal separately from the provider decision.
 
 | Variant | Allow | Deny | Indeterminate | No mediation |
 | --- | ---: | ---: | ---: | ---: |
